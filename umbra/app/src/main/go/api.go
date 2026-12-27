@@ -211,12 +211,13 @@ func wgTurnOn(interfaceName string, tunFd int32, settings string) int32 {
 	return turnOn(interfaceName, tunFd, settings, conn.NewStdNetBind())
 }
 
-//export wgTurnOnViaByedpi
 // byedpiAddr is "ip:port" for byedpi's local SOCKS5 listener. The peer
 // endpoint is pulled out of settings itself (see endpointFromSettings) —
 // this only supports a single-peer config, which covers the personal-VPN
 // use case this app targets.
-func wgTurnOnViaByedpi(interfaceName string, tunFd int32, settings string, byedpiAddr string) int32 {
+//
+//export wgTurnOnViaByedpi
+func wgTurnOnViaByedpi(interfaceName string, tunFd int32, settings, byedpiAddr string) int32 {
 	tag := cstring("Umbra/WireGuardBridge/" + interfaceName)
 	logger := &device.Logger{
 		Verbosef: AndroidLogger{level: C.ANDROID_LOG_DEBUG, tag: tag}.Printf,
